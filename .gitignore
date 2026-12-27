@@ -1,0 +1,34 @@
+# Model weights, adapters, checkpoints, quantized exports
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+checkpoints/
+adapters/
+merged_model/
+outputs/
+
+# Tracking & local caches
+mlruns/
+mlartifacts/
+mlflow.db
+wandb/
+.cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Secrets & environment
+.env
+*.pem
+*.key
+.huggingface/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

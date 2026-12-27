@@ -1,0 +1,5 @@
+# Lightweight local CPU dependencies (optional; core pipeline also runs on stdlib)
+pydantic>=2.7.0
+PyYAML>=6.0.1
+pytest>=8.2.0
+mlflow>=2.16.0

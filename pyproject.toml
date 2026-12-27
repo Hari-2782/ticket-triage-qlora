@@ -1,0 +1,9 @@
+[project]
+name = "ticket-triage-qlora"
+version = "1.0.0"
+description = "QLoRA fine-tuning, MLflow tracking, and rigorous A/B evaluation of Qwen2.5-1.5B-Instruct for structured support ticket extraction."
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
