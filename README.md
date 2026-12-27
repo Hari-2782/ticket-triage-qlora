@@ -95,9 +95,27 @@ Open `http://127.0.0.1:5000` to compare **A0**, **A1**, and **B** side-by-side.
 
 ---
 
-## Results Summary
+## Results Summary (Colab T4, `n = 150` Frozen Test Set)
 
-> _Pending first Colab T4 run — `notebooks/train_and_eval_colab.ipynb` auto-generates `reports/ab_report.md` and populates `runs/run_registry.csv`._
+**Trained LoRA Adapter:** [`Harisanth/qwen25-1.5b-ticket-triage-lora`](https://huggingface.co/Harisanth/qwen25-1.5b-ticket-triage-lora) (`73.9 MB` safetensors, `18,464,768` trainable params = `1.18%` of `1.56B`). Full report: [`reports/ab_report.md`](reports/ab_report.md).
+
+| Metric | A0 (0-shot Base) | A1 (Rules + 3-shot Base) | B (QLoRA Fine-Tuned) |
+| :--- | :---: | :---: | :---: |
+| Schema Valid Rate | 90.0% | 88.7% | **100.0%** |
+| Exact Match Rate | 0.0% | 1.3% | **80.0%** |
+| Category Macro F1 | 32.0% | 32.6% | **85.9%** |
+| Severity Macro F1 | 21.1% | 29.2% | **91.6%** |
+| Escalation Macro F1 | 23.6% | 43.2% | **98.0%** |
+| Entity Extraction F1 | 6.9% | 14.7% | **94.5%** |
+| Missing Info F1 | 1.3% | 6.9% | **96.7%** |
+| Avg Prompt Tokens | 140.8 | 553.8 | **140.8** (−74.6% vs A1) |
+| Median Latency (ms) | 4946.3 ms | **4718.3 ms** | 6852.1 ms |
+
+- **Statistical significance (B vs. A1):** `+0.7867` exact match (95% bootstrap CI: `[+0.7200, +0.8533]`, McNemar exact: `B only = 118, A1 only = 0, p = 0.0`).
+- **Where fine-tuning did NOT win:**
+  - **`ood` slice (`n = 30`):** Exact match remained **0.0%** for A0, A1, and B (B raised severity accuracy from `36.7%` to `60.0%`, but still failed full extraction on unseen entities/terminology).
+  - **Latency:** Unmerged 4-bit PEFT adapter inference was slower (`6852.1 ms` vs `4718.3 ms` for A1) — merging weights or exporting to GGUF/vLLM resolves this overhead.
+- **Seed-data caveat:** `100.0%` exact match on `clean`/`ambiguous`/`adversarial` is on a deterministic synthetic seed (`0` exact leaks, `60` template near-dups flagged in `data/manifest.json`). Replacing with real anonymized tickets is the recommended `v2` step.
 
 ---
 

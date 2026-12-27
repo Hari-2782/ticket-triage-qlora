@@ -61,4 +61,4 @@ tracking:
   mlflow_tracking_uri: file:./mlruns
   mlflow_experiment: ticket-triage-qlora
   registry_csv: runs/run_registry.csv
-  hf_adapter_repo: ""  # Optional: e.g. your-username/qwen25-1.5b-ticket-triage-lora
+  hf_adapter_repo: "Harisanth/qwen25-1.5b-ticket-triage-lora"
