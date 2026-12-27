@@ -1,0 +1,154 @@
+{
+  "dataset_version": "1.0.0",
+  "total_rows": 1500,
+  "splits": {
+    "train": {
+      "path": "data/processed/train.jsonl",
+      "rows": 1200,
+      "sha256": "b486ee2e8bc6d0ab7443a208fbd933228a232de20d7e3a521558a52e784fd685",
+      "categories": {
+        "bug": 323,
+        "billing": 236,
+        "account_access": 180,
+        "outage": 176,
+        "feature_request": 129,
+        "other": 156
+      },
+      "severities": {
+        "medium": 262,
+        "high": 294,
+        "critical": 290,
+        "low": 354
+      },
+      "slices": {
+        "ambiguous": 240,
+        "clean": 840,
+        "adversarial": 120
+      }
+    },
+    "val": {
+      "path": "data/processed/val.jsonl",
+      "rows": 150,
+      "sha256": "5a119e62928dd0f783dcfc444aa33fde97ba79a64a90eb8aaede9b6672a7eac3",
+      "categories": {
+        "outage": 31,
+        "bug": 38,
+        "other": 14,
+        "account_access": 29,
+        "billing": 29,
+        "feature_request": 9
+      },
+      "severities": {
+        "critical": 44,
+        "high": 43,
+        "low": 30,
+        "medium": 33
+      },
+      "slices": {
+        "clean": 100,
+        "ambiguous": 30,
+        "adversarial": 20
+      }
+    },
+    "test": {
+      "path": "data/processed/test.jsonl",
+      "rows": 150,
+      "sha256": "23bb027e206fdfce9c68d6527c64fa6b4c6f10846a835642ee7690c236176b29",
+      "categories": {
+        "billing": 36,
+        "outage": 26,
+        "bug": 34,
+        "other": 20,
+        "feature_request": 14,
+        "account_access": 20
+      },
+      "severities": {
+        "medium": 39,
+        "critical": 46,
+        "high": 33,
+        "low": 32
+      },
+      "slices": {
+        "ambiguous": 38,
+        "clean": 60,
+        "adversarial": 22,
+        "ood": 30
+      }
+    }
+  },
+  "integrity": {
+    "schema_error_count": 0,
+    "schema_errors_sample": [],
+    "within_split_exact_dups": {
+      "train": 0,
+      "val": 0,
+      "test": 0
+    },
+    "cross_split_exact_leakage_count": 0,
+    "cross_split_exact_leakage_sample": [],
+    "cross_split_near_dup_count": 60,
+    "cross_split_near_dup_sample": [
+      {
+        "pair": "train<->val",
+        "id_a": "ex-00879",
+        "id_b": "ex-01319",
+        "jaccard": 0.9048
+      },
+      {
+        "pair": "train<->val",
+        "id_a": "ex-01162",
+        "id_b": "ex-01341",
+        "jaccard": 0.913
+      },
+      {
+        "pair": "train<->val",
+        "id_a": "ex-00403",
+        "id_b": "ex-01225",
+        "jaccard": 0.9167
+      },
+      {
+        "pair": "train<->val",
+        "id_a": "ex-00060",
+        "id_b": "ex-01282",
+        "jaccard": 0.913
+      },
+      {
+        "pair": "train<->val",
+        "id_a": "ex-00227",
+        "id_b": "ex-01272",
+        "jaccard": 0.92
+      },
+      {
+        "pair": "train<->val",
+        "id_a": "ex-01122",
+        "id_b": "ex-01345",
+        "jaccard": 0.9259
+      },
+      {
+        "pair": "train<->val",
+        "id_a": "ex-01094",
+        "id_b": "ex-01339",
+        "jaccard": 0.92
+      },
+      {
+        "pair": "train<->val",
+        "id_a": "ex-00299",
+        "id_b": "ex-01256",
+        "jaccard": 0.9091
+      },
+      {
+        "pair": "train<->val",
+        "id_a": "ex-00455",
+        "id_b": "ex-01216",
+        "jaccard": 0.9091
+      },
+      {
+        "pair": "train<->val",
+        "id_a": "ex-00641",
+        "id_b": "ex-01208",
+        "jaccard": 0.9
+      }
+    ],
+    "passed": true
+  }
+}
